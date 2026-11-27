@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseDash — Responsive Task & Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Pulse<span>Dash</span></div>
+            <nav class="nav-links" id="navLinks">
+                <a href="#overview">Overview</a>
+                <a href="#tasks">Tasks</a>
+                <a href="#expenses">Expenses</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="themeToggle" class="btn-icon" aria-label="Toggle Theme">🌙</button>
+                <button id="menuToggle" class="btn-icon hamburger" aria-label="Toggle Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Summary Cards -->
+        <section id="overview" class="stats-grid">
+            <div class="card stat-card">
+                <p class="stat-label">Pending Tasks</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+            <div class="card stat-card">
+                <p class="stat-label">Completed Tasks</p>
+                <h2 id="completedCount">0</h2>
+            </div>
+            <div class="card stat-card">
+                <p class="stat-label">Total Spent</p>
+                <h2 id="totalExpense">₹0</h2>
+            </div>
+        </section>
+
+        <!-- Main Interactive Workspace -->
+        <section class="workspace-grid">
+            <!-- Task Manager -->
+            <div id="tasks" class="card panel">
+                <h3>Task Manager</h3>
+                <form id="taskForm" class="input-group">
+                    <input type="text" id="taskInput" placeholder="Add a new task..." required />
+                    <button type="submit" class="btn-primary">Add</button>
+                </form>
+                <ul id="taskList" class="item-list"></ul>
+            </div>
+
+            <!-- Expense Tracker -->
+            <div id="expenses" class="card panel">
+                <h3>Expense Tracker</h3>
+                <form id="expenseForm" class="input-group expense-inputs">
+                    <input type="text" id="expenseTitle" placeholder="Item (e.g. Coffee)" required />
+                    <input type="number" id="expenseAmount" placeholder="Amount (₹)" min="1" required />
+                    <button type="submit" class="btn-primary">Add</button>
+                </form>
+                <ul id="expenseList" class="item-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
